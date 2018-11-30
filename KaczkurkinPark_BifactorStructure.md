@@ -27,17 +27,17 @@ Use the script [`Demographics_T1Bifactors.R`](https://github.com/PennBBL/Kaczkur
 * Percentages on psychiatric medications.  
 
 ## GAM analyses 
-Use the scripts [`GamAnalyses_T1Bifactors_ctNMF.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_ctNMF.R) or [`GamAnalyses_T1Bifactors_volNMF.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_volNMF.R)to run the GAM analyses for cortical thickness and volume, respectively. The script analyzes which NMF networks are significantly associated with each psychopathology dimension of the bifactor model. It will:
+Use the scripts [`GamAnalyses_T1Bifactors_ctNMF.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_ctNMF.R) or [`GamAnalyses_T1Bifactors_volNMF.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_volNMF.R)to run the GAM analyses for cortical thickness and volume, respectively. The scripts analyze which NMF networks are significantly associated with each psychopathology dimension of the bifactor model. It will:
 * Load the subject data (n=1394). 
 * Run separate GAM models for each of the 18 NMF components.  
 `NMF component ~ spline(age) + sex + average manual rating + mood + psychosis + externalizing + fear + overall psychopathology`
 * Pull the p-values for each psychopathology variable (mood, psychosis, externalizing, fear, overall psychopathology).
-* Generate FDR-corrected p-values.
+* Generate FDR-corrected p-values.  
+* Pull other relevant values for tables.  
 
 ## Sensitivity analyses
 There are several scripts for sensitivity analyses:  
 * Add maternal level of education as an additional covariate and remove those taking psychiatric meds: [`GamAnalyses_T1Bifactors_ctNMF_medu1_noPsychMeds.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_ctNMF_medu1_noPsychMeds.R)  
-[`GamAnalyses_T1Bifactors_ctNMF_medu1_averageCT_noPsychMeds.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_ctNMF_medu1_averageCT_noPsychMeds.R)  
 [`GamAnalyses_T1Bifactors_volNMF_medu1_noPsychMeds.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_volNMF_medu1_noPsychMeds.R)  
 * Conduct the same analyses as above but add average cortical thickness (for CT) or total gray matter volume (for volume):  
 [`GamAnalyses_T1Bifactors_ctNMF_medu1_averageCT_noPsychMeds.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_ctNMF_medu1_averageCT_noPsychMeds.R)  
