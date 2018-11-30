@@ -1,7 +1,9 @@
 Author: Antonia Kaczkurkin    |    Date: 05/30/2018     |     Replicator: Anup Sharma 
 
+All scripts can be found github and on the BBL server here: /data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure
+
 ## Data preparation 
-Use the script [`/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure/DataPrep_T1Bifactors.R`]() to preprocess the data. The script will:
+Use the script [`DataPrep_T1Bifactors.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/DataPrep_T1Bifactors.R) to preprocess the data. The script will:
 * Load all data files.
 * Transform age from months to years and define age squared.
 * Recode male as 0 and female as 1 and make sex a factor.
@@ -13,10 +15,19 @@ Use the script [`/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPa
 * Define the psychopathology screening diagnoses (1=diagnosis, 0=typically developing).
 * Create summary diagnostic variables for the anxious-misery disorders, psychotic disorders, behavioral disorders, fear disorders, and all disorders).
 * Save the subject level data in a .rds file.
-* Exclude those on psychiatric psychotropic meds and save as a separate data file for sensitivity analyses.
+* Exclude those on psychiatric psychotropic meds and save as a separate data file for sensitivity analyses.  
+
+## Demographics
+Use the script [`Demographics_T1Bifactors.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/Demographics_T1Bifactors.R) to obtain the demographics including:
+* Mean, standard deviation, and range of age.
+* Number of males and females.
+* Number of Caucasians and non-Caucasians.
+* Number of participants in each category of maternal level of education (<12 years education, >12 years education, missing).
+* Lifetime prevalence of psychiatric disorders.
+* Percentages on psychiatric medications.  
 
 ## GAM analyses 
-Use the script [`/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure/GamAnalyses_T1Bifactors_ctNMF.R`]() to run the GAM analyses. The script analyzes which cortical thickness NMF networks are significantly associated with the fear dimension of the bifactor model. It will:
+Use the scripts [`GamAnalyses_T1Bifactors_ctNMF.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_ctNMF.R) or [`GamAnalyses_T1Bifactors_volNMF.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_volNMF.R)to run the GAM analyses for cortical thickness and volume, respectively. The script analyzes which NMF networks are significantly associated with each psychopathology dimension of the bifactor model. It will:
 * Load the subject data (n=1394). 
 * Run separate GAM models for each of the 18 NMF components.  
 `NMF component ~ spline(age) + sex + average manual rating + mood + psychosis + externalizing + fear + overall psychopathology`
@@ -24,48 +35,67 @@ Use the script [`/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPa
 * Generate FDR-corrected p-values.
 
 ## Sensitivity analyses
-Use the script [`/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure/GamAnalyses_T1Bifactors_ctNMF_sensitivity.R`]() to run the sensitivity analyses. The script analyses which cortical thickness NMF networks are significantly associated with the fear dimension of the bifactor model, after taking into account 1) maternal level of education, 2) total brain volume, 3) a no psychiatric medication sample. It will:
-* Load the preprocessed subject data (n=1239, uses a no psychiatric psychotropic medication sample).
-* Run separate GAM models for each of the 18 NMF components.  
-`NMF component ~ spline(age) + sex + average manual rating + maternal level of education + total brain volume + mood + psychosis + externalizing + fear + overall psychopathology`
-* Pull the p-values for each psychopathology variable (mood, psychosis, externalizing, fear, overall psychopathology).
-* Generate FDR-corrected p-values.
+There are several scripts for sensitivity analyses:  
+* Add maternal level of education as an additional covariate and remove those taking psychiatric meds: [`GamAnalyses_T1Bifactors_ctNMF_medu1_noPsychMeds.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_ctNMF_medu1_noPsychMeds.R)  
+[`GamAnalyses_T1Bifactors_ctNMF_medu1_averageCT_noPsychMeds.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_ctNMF_medu1_averageCT_noPsychMeds.R)  
+[`GamAnalyses_T1Bifactors_volNMF_medu1_noPsychMeds.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_volNMF_medu1_noPsychMeds.R)  
+* Conduct the same analyses as above but add average cortical thickness (for CT) or total gray matter volume (for volume):  
+[`GamAnalyses_T1Bifactors_ctNMF_medu1_averageCT_noPsychMeds.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_ctNMF_medu1_averageCT_noPsychMeds.R)  
+[`GamAnalyses_T1Bifactors_volNMF_medu1_totalGMV_noPsychMeds.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_volNMF_medu1_totalGMV_noPsychMeds.R)  
+* Use JLF cortical thickness or volume instead of NMF-derived networks:  
+[`GamAnalyses_T1Bifactors_JLFct.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_JLFct.R)  
+[`GamAnalyses_T1Bifactors_JLFvol.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_JLFvol.R)  
 
-## Demographics
-Use the script [`/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure/Demographics_T1Bifactors.R`]() to obtain the demographics for Table 1 and Supplemental Table 1. Demographics include:
-* Mean, standard deviation, and range of age.
-* Number of males and females.
-* Number of Caucasians and non-Caucasians.
-* Number of participants in each category of maternal level of education (<12 years education, >12 years education, missing).
-* Lifetime prevalence of psychiatric disorders.
-* Percentages on psychiatric medications.
+## Interactions  
+Test for the following interactions:  
+* Age by sex  
+[`GamAnalyses_T1Bifactors_ctNMF_age_sex.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_ctNMF_age_sex.R)  
+[`GamAnalyses_T1Bifactors_volNMF_age_sex.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_volNMF_age_sex.R)  
+* Fear by age (cortical thickness)  
+[`GamAnalyses_T1Bifactors_ctNMF_fear_age.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_ctNMF_fear_age.R)  
+* Anxious-Misery by age (volume)  
+[`GamAnalyses_T1Bifactors_volNMF_mood_age.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_volNMF_mood_age.R)  
+* Overall Psychopathology by age (volume)  
+[`GamAnalyses_T1Bifactors_volNMF_overall_age.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_volNMF_overall_age.R)  
+* Fear by sex (cortical thickness)  
+[`GamAnalyses_T1Bifactors_ctNMF_fear_sex.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_ctNMF_fear_sex.R)  
+* Anxious-Misery by sex (volume)  
+[`GamAnalyses_T1Bifactors_volNMF_mood_sex.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_volNMF_mood_sex.R)  
+* Overall Psychopathology by sex (volume)  
+[`GamAnalyses_T1Bifactors_volNMF_overall_sex.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_volNMF_overall_sex.R)  
+* Fear by age by sex (cortical thickness)  
+[`GamAnalyses_T1Bifactors_ctNMF_fear_sex_age.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_ctNMF_fear_sex_age.R)  
+* Anxious-Misery by age by sex (volume)  
+[`GamAnalyses_T1Bifactors_volNMF_mood_sex_age.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_volNMF_mood_sex_age.R)  
+* Overall Psychopathology by age by sex (volume)  
+[`GamAnalyses_T1Bifactors_volNMF_overall_sex_age.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_volNMF_overall_sex_age.R)  
+
+## NMF components as predictors of Fear
+Use the scripts [`CtNmfPredictsFear_T1Bifactors.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/CtNmfPredictsFear_T1Bifactors.R) or [`volNmfPredictsMood_T1Bifactors.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/volNmfPredictsMood_T1Bifactors.R) or [`volNmfPredictsOverall_T1Bifactors.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/volNmfPredictsOverall_T1Bifactors.R) to test whether NMF components provide predictive power above and beyond demographics info only.  
+
+This scripts will:
+* Load the subject level data.
+* Run a predictive model in the form: `Psychopathology factor = age + sex + cognition + 18 NMF components`
+* Run a null model in the form: `Psychopathology factor = age + sex + cognition` 
+* Plot predicted psychopathology factor scores vs actual psychopathology factor scores.
+* Save the figure as a .jpg file in `/data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures`  
 
 ## Figures and Scatterplots
-Use the scripts [`/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure/Figure_BifactorsByDiagnoses.R`]() and [`/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure/Figure_CorrTraitsByDiagnoses.R`]() to make the bifactor or correlated traits by diagnosis figures. The scripts will:  
+To make the bifactor or correlated traits by diagnosis figures, use the scripts:   [`Figure_BifactorsByDiagnoses.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/Figure_BifactorsByDiagnoses.R) and [`Figure_CorrTraitsByDiagnoses.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/Figure_CorrTraitsByDiagnoses.R)  
+
+The scripts will:  
 * Load the subject level data.
 * Create a table of means and standard deviations for each psychopathology factor (e.g., mood, psychosis, externalizing, fear, overall psychopathology) and for each diagnostic screening category.
 * Plot the values as a bar plot in ggplot.
 * Save the figure as a .png file in `/data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures`
 
-Use the script [`/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure/Scatterplots_T1Bifactors.R`]() to make scatterplots of cortical thickness by fear. The script will:  
+To make scatterplots of cortical thickness or volume by psychopathology factors, use the scripts:   [`Scatterplots_T1Bifactors_ct.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/Scatterplots_T1Bifactors_ct.R) or [`Scatterplots_T1Bifactors_volume.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/Scatterplots_T1Bifactors_volume.R)  
+
+The scripts will:  
 * Load the subject level data and the necessary libraries. 
 * Run the gam model.
 * Use visreg to pass the model information to ggplot for graphing. 
 * `NmfModels[[16]]` specifies which NMF component model I plotted (in this case, NMF component 16).  
-* Save the figure as a .png file in `/data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures`
+* Save the figure as a .png file in `/data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures`  
 
-## NMF components as predictors of Fear
-Use the script [`/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure/NmfPredictsFear_T1Bifactors.R`]() to test whether NMF components provide predictive power above and beyond demographics info only. This script will:
-* Load the subject level data.
-* Run a predictive model in the form: `Fear = age + sex + cognition + 18 NMF components`
-* Run a null model in the form: `Fear = age + sex + cognition` 
-* Plot predicted fear scores vs actual fear scores.
-* Save the figure as a .jpg file in `/data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures`
-* Sensitivity analyses were also done to show that this is specific to the fear factor and not to similar factors like anxious-misery. These sensitivity scripts will run the following predictive models:  
-[`Mood = age + sex + cognition + 18 NMF components`](https://github.com/PennBBL/KaczkurkinPark_CtFear/blob/master/NmfPredictsMood_T1Bifactors.R)  
-[`Externalizing = age + sex + cognition + 18 NMF components`](https://github.com/PennBBL/KaczkurkinPark_CtFear/blob/master/NmfPredictsExt_T1Bifactors.R)  
-[`Psychosis = age + sex + cognition + 18 NMF components`](https://github.com/PennBBL/KaczkurkinPark_CtFear/blob/master/NmfPredictsPsychosis_T1Bifactors.R)  
-[`Overall Psychopathology = age + sex + cognition + 18 NMF components`](https://github.com/PennBBL/KaczkurkinPark_CtFear/blob/master/NmfPredictsOverall_T1Bifactors.R)
-
-## JLF regions
-See [Visualize JLF ROIs with BrainNet Viewer](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/wiki/Visualize-JLF-ROIs-with-BrainNet-Viewer)
+To visualize the significant JLF regions, see [Visualize JLF ROIs with BrainNet Viewer](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/wiki/Visualize-JLF-ROIs-with-BrainNet-Viewer)  
