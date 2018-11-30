@@ -64,7 +64,7 @@ This will output the colormap file (e.g. `blues_ctFear.txt`) in the folder you s
    c. Mapping: Select `/data/jux/BBL/projects/pncT1AcrossDisorder/images/JLF_ct/JLFct_signifROIs_fear.nii`  
    d. Ok  
 
-5. The BrainNet_Option box will open.  
+5. The BrainNet Option box will open.  
    a. `Layout`: Choose Full View  
    b. `Volume`: ROI drawing  
    c. `Volume`: Next to "Color" click on the `Load` button (choose `/data/jux/BBL/projects/pncT1AcrossDisorder/images/JLF_ct/blues_ctFear.txt`  
