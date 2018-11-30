@@ -37,7 +37,7 @@ Use the scripts [`GamAnalyses_T1Bifactors_ctNMF.R`](https://github.com/PennBBL/K
 
 ## Sensitivity analyses
 There are several scripts for sensitivity analyses:  
-* Add maternal level of education as an additional covariate and remove those taking psychiatric meds: [`GamAnalyses_T1Bifactors_ctNMF_medu1_noPsychMeds.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_ctNMF_medu1_noPsychMeds.R)  
+* Add maternal level of education as an additional covariate and remove those taking psychiatric meds:  [`GamAnalyses_T1Bifactors_ctNMF_medu1_noPsychMeds.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_ctNMF_medu1_noPsychMeds.R)  
 [`GamAnalyses_T1Bifactors_volNMF_medu1_noPsychMeds.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_volNMF_medu1_noPsychMeds.R)  
 * Conduct the same analyses as above but add average cortical thickness (for CT) or total gray matter volume (for volume):  
 [`GamAnalyses_T1Bifactors_ctNMF_medu1_averageCT_noPsychMeds.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_ctNMF_medu1_averageCT_noPsychMeds.R)  
@@ -81,7 +81,8 @@ This scripts will:
 * Save the figure as a .jpg file in `/data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures`  
 
 ## Figures and Scatterplots
-To make the bifactor or correlated traits by diagnosis figures, use the scripts:   [`Figure_BifactorsByDiagnoses.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/Figure_BifactorsByDiagnoses.R) and [`Figure_CorrTraitsByDiagnoses.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/Figure_CorrTraitsByDiagnoses.R)  
+To make the bifactor or correlated traits by diagnosis figures, use the scripts:  
+[`Figure_BifactorsByDiagnoses.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/Figure_BifactorsByDiagnoses.R) and [`Figure_CorrTraitsByDiagnoses.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/Figure_CorrTraitsByDiagnoses.R)  
 
 The scripts will:  
 * Load the subject level data.
@@ -89,13 +90,13 @@ The scripts will:
 * Plot the values as a bar plot in ggplot.
 * Save the figure as a .png file in `/data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures`
 
-To make scatterplots of cortical thickness or volume by psychopathology factors, use the scripts:   [`Scatterplots_T1Bifactors_ct.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/Scatterplots_T1Bifactors_ct.R) or [`Scatterplots_T1Bifactors_volume.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/Scatterplots_T1Bifactors_volume.R)  
+To make scatterplots of cortical thickness or volume by psychopathology factors, use the scripts:   [`Scatterplots_T1Bifactors_ct.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/Scatterplots_T1Bifactors_ct.R) and [`Scatterplots_T1Bifactors_volume.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/Scatterplots_T1Bifactors_volume.R)  
 
 The scripts will:  
 * Load the subject level data and the necessary libraries. 
 * Run the gam model.
 * Use visreg to pass the model information to ggplot for graphing. 
-* `NmfModels[[16]]` specifies which NMF component model I plotted (in this case, NMF component 16).  
+* `NmfModels[[16]]` specifies which NMF network I plotted (in this case, NMF network 16).  
 * Save the figure as a .png file in `/data/jux/BBL/projects/pncT1AcrossDisorder/TablesFigures`  
 
 To visualize the significant JLF regions, see [Visualize JLF ROIs with BrainNet Viewer](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/wiki/Visualize-JLF-ROIs-with-BrainNet-Viewer)  
