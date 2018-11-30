@@ -1,6 +1,6 @@
 ## Create a file with a list of the significant t-values and atlas index numbers  
 
-1. Use the script `/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure/GamAnalyses_T1Bifactors_JLFct.R` or `/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure/GamAnalyses_T1Bifactors_JLFvol.R` to:  
+1. Use the script [`/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure/GamAnalyses_T1Bifactors_JLFct.R`]() or [`/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure/GamAnalyses_T1Bifactors_JLFvol.R`]() to:  
    a. Load the subject data and JLF atlas labels  
    b. Run GAM models with the JLF ROIs  
    c. Pull the FDR-corrected significant ROI names and t-values into a data frame  
@@ -8,13 +8,13 @@
    e. Save just the t-values and index numbers as a .csv file  
 
 ## Create an image with t-values assigned to each significant region
-1. Use the function `AssignTValueToAtlas.m` to assign the significant t-values to the JLF atlas for input into BrainNet Viewer.   
+1. Use the function [`AssignTValueToAtlas.m`]() to assign the significant t-values to the JLF atlas for input into BrainNet Viewer.   
 
 First, make sure your atlas is in .nii format (not .nii.gz).    
 ```
    fslchfiletype NIFTI *.nii.gz  
 ```  
-Run the function `AssignTValueToAtlas` but check that the paths are correctly specified in `/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure/Run_AssignTValueToAtlas_*.m` before running.  
+Run the function `AssignTValueToAtlas` but check that the paths are correctly specified before running [`/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure/Run_AssignTValueToAtlas_ctFear.m`]()  or [`/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure/Run_AssignTValueToAtlas_volMood.m`]() or [`/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure/Run_AssignTValueToAtlas_volOverall.m`]()  
 ```
    matlab -nodesktop
 ```  
@@ -31,7 +31,7 @@ OR
 ```  
 This will output an image file (e.g. `JLFct_signifROIs_fear.nii`) in the folder you specified.  
 
-2. Use the function `SetColormap.m` to create a custom color palette. Check that the paths are correctly specified in /data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure/Run_SetColormap_*.m and run.  
+2. Use the function [`SetColormap.m`]() to create a custom color palette. Check that the paths are correctly specified before running  [`/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure/Run_SetColormap_ctFear.m`]()  or [`/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure/Run_SetColormap_volMood.m`]() or [`/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure/Run_SetColormap_volOverall.m`]()   
 ```
    matlab -nodesktop
 ```  
@@ -48,7 +48,7 @@ OR
 ```  
 This will output the colormap file (e.g. `blues_ctFear.txt`) in the folder you specified.  
 
-3. Download BrainNet Viewer from `https://www.nitrc.org/frs/?group_id=504` or use the copy on server located here: `/data/jux/BBL/projects/pncT1AcrossDisorder/BrainNetViewer_20171031`  
+3. Download [BrainNet Viewer](https://www.nitrc.org/frs/?group_id=504) or use the copy on server located here: `/data/jux/BBL/projects/pncT1AcrossDisorder/BrainNetViewer_20171031`  
 
 4. To open BrainNet Viewer on the server:  
 ```
