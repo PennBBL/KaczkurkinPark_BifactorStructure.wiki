@@ -1,6 +1,6 @@
 Author: Antonia Kaczkurkin    |    Date: 05/30/2018     |     Replicator: Anup Sharma 
 
-All scripts can be found github and on the BBL server here: /data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure
+All scripts can be found on github and on the BBL server here: /data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_BifactorStructure
 
 ## Data preparation 
 Use the script [`DataPrep_T1Bifactors.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/DataPrep_T1Bifactors.R) to preprocess the data. The script will:
