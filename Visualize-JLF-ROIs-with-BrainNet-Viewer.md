@@ -48,7 +48,7 @@ OR
 ```  
 This will output the colormap file (e.g. `blues_ctFear.txt`) in the folder you specified.  
 
-3. Download [BrainNet Viewer](https://www.nitrc.org/frs/?group_id=504) or use the copy on server located here: `/data/jux/BBL/projects/pncT1AcrossDisorder/BrainNetViewer_20171031`  
+3. Download [BrainNet Viewer](https://www.nitrc.org/frs/?group_id=504) or use the copy on the server located here: `/data/jux/BBL/projects/pncT1AcrossDisorder/BrainNetViewer_20171031`  
 
 4. To open BrainNet Viewer on the server:  
 ```
