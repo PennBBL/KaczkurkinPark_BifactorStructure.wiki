@@ -83,8 +83,4 @@ Use the script [`/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPa
 [`Overall Psychopathology = age + sex + cognition + 18 NMF components`](https://github.com/PennBBL/KaczkurkinPark_CtFear/blob/master/NmfPredictsOverall_T1Bifactors.R)
 
 ## JLF regions
-Use the script [`/data/jux/BBL/projects/pncT1AcrossDisorder/scripts/KaczkurkinPark_CtFear/GamAnalyses_T1Bifactors_JLFct.R`](https://github.com/PennBBL/KaczkurkinPark_CtFear/blob/master/GamAnalyses_T1Bifactors_JLFct.R) to examine the JLF derived ROIs as a sensitivity analysis. This script will:
-* Load the subject level data and the necessary libraries. 
-* Run the gam model on each JLF ROI.
-* Pull and FDR correct the p-values.
-* Pull the t-values for plotting.
+See [Visualize JLF ROIs with BrainNet Viewer](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/wiki/Visualize-JLF-ROIs-with-BrainNet-Viewer)
