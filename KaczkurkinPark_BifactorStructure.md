@@ -37,7 +37,8 @@ Use the scripts [`GamAnalyses_T1Bifactors_ctNMF.R`](https://github.com/PennBBL/K
 
 ## Sensitivity analyses
 There are several scripts for sensitivity analyses:  
-* Add maternal level of education as an additional covariate and remove those taking psychiatric meds:  [`GamAnalyses_T1Bifactors_ctNMF_medu1_noPsychMeds.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_ctNMF_medu1_noPsychMeds.R)  
+* Add maternal level of education as an additional covariate and remove those taking psychiatric meds:  
+[`GamAnalyses_T1Bifactors_ctNMF_medu1_noPsychMeds.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_ctNMF_medu1_noPsychMeds.R)  
 [`GamAnalyses_T1Bifactors_volNMF_medu1_noPsychMeds.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_volNMF_medu1_noPsychMeds.R)  
 * Conduct the same analyses as above but add average cortical thickness (for CT) or total gray matter volume (for volume):  
 [`GamAnalyses_T1Bifactors_ctNMF_medu1_averageCT_noPsychMeds.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_ctNMF_medu1_averageCT_noPsychMeds.R)  
