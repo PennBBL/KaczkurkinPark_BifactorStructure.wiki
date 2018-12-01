@@ -71,6 +71,11 @@ Test for the following interactions:
 * Overall Psychopathology by age by sex (volume)  
 [`GamAnalyses_T1Bifactors_volNMF_overall_sex_age.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_volNMF_overall_sex_age.R)  
 
+## Partial Correlations  
+To get partial correlations for an estimate of effect size, use the scripts:  
+[`PartialCorrs_ctNMF.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/PartialCorrs_ctNMF.R) or  
+[`PartialCorrs_volNMF.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/PartialCorrs_volNMF.R) 
+
 ## NMF components as predictors of Fear
 Use the scripts [`CtNmfPredictsFear_T1Bifactors.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/CtNmfPredictsFear_T1Bifactors.R) or [`volNmfPredictsMood_T1Bifactors.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/volNmfPredictsMood_T1Bifactors.R) or [`volNmfPredictsOverall_T1Bifactors.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/volNmfPredictsOverall_T1Bifactors.R) to test whether NMF components provide predictive power above and beyond demographics info only.  
 
