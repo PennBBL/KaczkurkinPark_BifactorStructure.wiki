@@ -48,7 +48,8 @@ OR
 ```  
 This will output the colormap file (e.g. `blues_ctFear.txt`) in the folder you specified.  
 
-3. To open BrainNet Viewer on the server:  
+## Visualize in BrainNet Viewer  
+1. To open BrainNet Viewer on the server:  
 ```
    cd /data/jux/BBL/projects/pncT1AcrossDisorder/BrainNetViewer_20171031
 ```  
@@ -58,18 +59,18 @@ This will output the colormap file (e.g. `blues_ctFear.txt`) in the folder you s
 ```
    BrainNet
 ```  
-4. The BrainNet Viewer GUI will open.  
+2. The BrainNet Viewer GUI will open.  
    a. File -> Load File  
    b. Surface: Select `/data/jux/BBL/projects/pncT1AcrossDisorder/BrainNetViewer_20171031/Data/SurfTemplate/BrainMesh_ICBM152.nv`  
    c. Mapping: Select `/data/jux/BBL/projects/pncT1AcrossDisorder/images/JLF_ct/JLFct_signifROIs_fear.nii`  
    d. Ok  
 
-5. The BrainNet Option box will open.  
+3. The BrainNet Option box will open.  
    a. `Layout`: Choose Full View  
    b. `Volume`: ROI drawing  
    c. `Volume`: Next to "Color" click on the `Load` button and choose `/data/jux/BBL/projects/pncT1AcrossDisorder/images/JLF_ct/blues_ctFear.txt`  
    d. Ok  
 
-6. Save image  
+4. Save image  
    a. File -> Save Image  
    b. File -> Exit  
