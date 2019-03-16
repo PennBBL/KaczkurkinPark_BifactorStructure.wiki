@@ -46,6 +46,9 @@ There are several scripts for sensitivity analyses:
 * Use JLF cortical thickness or volume instead of NMF-derived networks:  
 [`GamAnalyses_T1Bifactors_JLFct.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_JLFct.R)  
 [`GamAnalyses_T1Bifactors_JLFvol.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_JLFvol.R)  
+* Conduct traditional case-control analyses in each diagnostic screening category:  
+[`GamAnalyses_T1Bifactors_JLFct_eachDiag.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_JLFct_eachDiag.R)  
+[`GamAnalyses_T1Bifactors_JLFvol_eachDiag.R`](https://github.com/PennBBL/KaczkurkinPark_BifactorStructure/blob/master/GamAnalyses_T1Bifactors_JLFvol_eachDiag.R)  
 
 ## Interactions  
 Test for the following interactions:  
